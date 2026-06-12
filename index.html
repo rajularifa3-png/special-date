@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Spesial Rajul untuk Mec</title>
+    <!-- Library untuk fitur Download Gambar Tiket -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* --- CSS PREMIUM & ESTETIK --- */
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fefae0 0%, #f7ede2 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(180, 160, 140, 0.15);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #4a5759;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: 0.8rem;
+            color: #b0c4b1;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .nama-penerima {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #6b705c;
+            margin-bottom: 25px;
+        }
+
+        /* --- HALAMAN 1: ANIMASI AMPLOP --- */
+        .envelope-container {
+            cursor: pointer;
+            position: relative;
+            width: 160px;
+            height: 120px;
+            background: #f5cac3;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin: 30px 0;
+            transition: transform 0.3s;
+        }
+        .envelope-container:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-top: 70px solid #f28482;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+        .heart-seal {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            z-index: 3;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* --- HALAMAN 2: POLAROID FOTO --- */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transform: rotate(-2deg);
+            margin-bottom: 25px;
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+        }
+        .polaroid img {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        /* --- TOMBOL-TOMBOL INTERAKTIF --- */
+        .btn-container {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            margin-top: 15px;
+        }
+        .btn {
+            padding: 12px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .btn-yes {
+            background: #4a5759;
+            color: #f7ede2;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .btn-yes:hover { background: #3a4547; transform: translateX(-50%) scale(1.05); }
+        
+        .btn-no {
+            background: #f5cac3;
+            color: #4a5759;
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn-action-block {
+            background: #4a5759;
+            color: #f7ede2;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(74, 87, 89, 0.2);
+            transition: background 0.2s;
+        }
+        .btn-action-block:hover { background: #3a4547; }
+
+        /* Dua tombol aksi berjejer di halaman akhir */
+        .dual-btn-container {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn-dual {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: opacity 0.2s;
+        }
+        .btn-dual:hover { opacity: 0.9; }
+
+        /* --- GRID PILIHAN ACARA --- */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin: 20px 0 15px 0;
+        }
+        .activity-item {
+            background: #fafafa;
+            border: 1px solid #eeddd3;
+            border-radius: 15px;
+            padding: 10px 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .activity-item .icon { font-size: 1.8rem; margin-bottom: 5px; }
+        .activity-item .text { font-size: 0.65rem; font-weight: 600; color: #707070; }
+        .activity-item.selected {
+            background: #f5cac3;
+            border-color: #f28482;
+            transform: scale(1.05);
+        }
+
+        /* --- DRESS CODE CHIPS --- */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .chip {
+            padding: 8px 16px;
+            background: #f1f3f5;
+            border: 1px solid #e2e2e2;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #555;
+            transition: all 0.2s;
+        }
+        .chip.selected {
+            background: #4a5759;
+            color: white;
+            border-color: #4a5759;
+        }
+
+        /* INPUTS */
+        .custom-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-align: center;
+            outline: none;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .custom-input:focus { border-color: #4a5759; }
+        
+        .textarea-input {
+            width: 100%;
+            height: 110px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            margin: 15px 0;
+        }
+        .textarea-input:focus { border-color: #4a5759; }
+
+        /* --- DESAIN TIKET ESTETIK --- */
+        .ticket {
+            width: 100%;
+            background: #fff;
+            border: 2px dashed #b0c4b1;
+            border-radius: 20px;
+            padding: 22px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #e0e0e0;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .ticket-title { font-family: 'Caveat', cursive; font-size: 1.8rem; color: #4a5759; }
+        .ticket-row { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
+        .ticket-icon { font-size: 1.3rem; }
+        .ticket-label { font-size: 0.65rem; color: #a0a0a0; letter-spacing: 1px; text-transform: uppercase; }
+        .ticket-value { font-size: 0.9rem; color: #333; font-weight: 600; }
+        .ticket-footer {
+            margin-top: 15px;
+            border-top: 1px dashed #e0e0e0;
+            padding-top: 12px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #777;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN 1: AMPLOP -->
+    <div id="page1" class="card">
+        <p class="sub-title">UNDANGAN PRIBADI</p>
+        <div class="nama-penerima">buat Mec</div>
+        <div class="envelope-container" onclick="nextPage(2)">
+            <div class="envelope-flap"></div>
+            <div class="heart-seal">❤️</div>
+        </div>
+        <p style="margin-top: 20px; color: #555; font-size: 0.9rem;">Ada sesuatu buat kamu sayangku</p>
+        <p style="color: #b0c4b1; font-size: 0.8rem; margin-top: 5px;">Tap amplopnya buat buka</p>
+    </div>
+
+  <!-- HALAMAN 2: PERTANYAAN (MAU KENCAN?) -->
+    <div id="page2" class="card hidden">
+        <p class="sub-title">buat Mec</p>
+        <div class="polaroid">
+            <!-- DISESUAIKAN DENGAN FILE KAMU: Menggunakan .jpeg karena di Windows-mu tipenya JPEG File -->
+            <img src="photo1.jpeg" alt="Foto Mec">
+        </div>
+        <h2 style="font-size: 1.8rem;">Mau enggaa kamu pergi kencan denganku?</h2>
+        <p style="font-size: 0.75rem; color: #a0a0a0; font-style: italic;">ututututuu, pencet mau gampang loh</p>
+        
+        <div class="btn-container">
+            <button class="btn btn-yes" onclick="nextPage(3)">mau buanget!</button>
+            <button class="btn btn-no" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">ga ah</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: YEAY -->
+    <div id="page3" class="card hidden" onclick="nextPage(4)" style="cursor: pointer;">
+        <h1 style="font-family: 'Caveat', cursive; font-size: 4rem; color: #f28482; margin-bottom: 10px;">Yeay!</h1>
+        <p style="color: #555; font-style: italic;">Mec bilang iya ❤️</p>
+        <p style="color: #b0c4b1; font-size: 0.8rem; margin-top: 60px;">(Tap di mana saja untuk lanjut)</p>
+    </div>
+
+    <!-- HALAMAN 4: KALENDER -->
+    <div id="page4" class="card hidden">
+        <p class="sub-title">buat Mec</p>
+        <h2>Kapan kamu free sayang?</h2>
+        <input type="date" class="custom-input" id="datePicker" style="font-size: 1rem;">
+        <button class="btn-action-block" onclick="saveDate()">Lanjut ✨</button>
+    </div>
+
+    <!-- HALAMAN 5: PILIH AKTIVITAS -->
+    <div id="page5" class="card hidden">
+        <p class="sub-title">rencana kita</p>
+        <h2>Nanti kita ngapain sayang?</h2>
+        
+        <div class="activity-grid">
+            <div class="activity-item" onclick="selectActivity(this, 'Makan Bareng', '🍲')">
+                <span class="icon">🍲</span><span class="text">Makan</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Ngopi Cantik', '☕')">
+                <span class="icon">☕</span><span class="text">Ngopi</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Nonton', '🎬')">
+                <span class="icon">🎬</span><span class="text">Nonton</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Jalan Sore', '🌅')">
+                <span class="icon">🌅</span><span class="text">Jalan Sore</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Piknik', '🧺')">
+                <span class="icon">🧺</span><span class="text">Piknik</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Main Game', '🎮')">
+                <span class="icon">🎮</span><span class="text">Main Game</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Belanja', '🛍️')">
+                <span class="icon">🛍️</span><span class="text">Belanja</span>
+            </div>
+            <div class="activity-item" onclick="selectActivity(this, 'Mager di Rumah', '🛋️')">
+                <span class="icon">🛋️</span><span class="text">Mager</span>
+            </div>
+        </div>
+
+        <input type="text" id="customActivity" class="custom-input" placeholder="atau tulis ide kamu...">
+        <button class="btn-action-block" onclick="saveActivity()">Oke</button>
+    </div>
+
+    <!-- HALAMAN 6: DRESS CODE -->
+    <div id="page6" class="card hidden">
+        <p class="sub-title">biar makin niat</p>
+        <h2>Dress code-nya?</h2>
+
+        <div class="chips-container">
+            <div class="chip" onclick="selectDress(this, 'Santai aja')">Santai aja</div>
+            <div class="chip" onclick="selectDress(this, 'Cutesy / Imut')">Cutesy / imut</div>
+            <div class="chip" onclick="selectDress(this, 'Rapi / Formal')">Rapi / formal</div>
+            <div class="chip" onclick="selectDress(this, 'Couple-an')">Couple-an</div>
+            <div class="chip" onclick="selectDress(this, 'Satu Warna')">Satu warna</div>
+        </div>
+
+        <input type="text" id="customDress" class="custom-input" placeholder="atau tulis sendiri...">
+        <button class="btn-action-block" onclick="saveDress()">Lanjut</button>
+    </div>
+
+    <!-- HALAMAN 7: PESAN TAMBAHAN -->
+    <div id="page7" class="card hidden">
+        <p class="sub-title">terakhir</p>
+        <h2>Ada pesan buat Rajul?</h2>
+        <textarea id="noteMessage" class="textarea-input" placeholder="opsional, boleh kosong ya Mec..."></textarea>
+        <button class="btn-action-block" onclick="generateTicket()">Bikin tiketnya</button>
+    </div>
+
+    <!-- HALAMAN 8: TIKET FINAL + 2 OPSI (DOWNLOAD & KIRIM WA) -->
+    <div id="page8" class="card hidden">
+        <!-- Area Tiket yang akan di-download -->
+        <div class="ticket" id="ticketArea">
+            <div class="ticket-header">
+                <div>
+                    <span style="font-size: 0.6rem; letter-spacing: 1.5px; color:#4a5759; font-weight:bold;">ADMIT TWO</span>
+                    <div class="ticket-title">Tiket Kencan</div>
+                </div>
+                <div style="font-size: 1.5rem; color: #f28482;">❤️</div>
+            </div>
+
+            <div class="ticket-row">
+                <div class="ticket-icon">👤</div>
+                <div>
+                    <span class="ticket-label">UNTUK</span>
+                    <div class="ticket-value">Mec</div>
+                </div>
+            </div>
+
+            <div class="ticket-row">
+                <div class="ticket-icon">📅</div>
+                <div>
+                    <span class="ticket-label">KAPAN</span>
+                    <div class="ticket-value" id="tixDate">-</div>
+                </div>
+            </div>
+
+            <div class="ticket-row">
+                <div class="ticket-icon" id="tixActivityIcon">✨</div>
+                <div>
+                    <span class="ticket-label">ACARA</span>
+                    <div class="ticket-value" id="tixActivity">-</div>
+                </div>
+            </div>
+
+            <div class="ticket-row">
+                <div class="ticket-icon">👕</div>
+                <div>
+                    <span class="ticket-label">DRESS CODE</span>
+                    <div class="ticket-value" id="tixDress">-</div>
+                </div>
+            </div>
+
+            <div class="ticket-row">
+                <div class="ticket-icon">💌</div>
+                <div>
+                    <span class="ticket-label">PESAN MEC</span>
+                    <div class="ticket-value" id="tixNote" style="font-style: italic; font-weight: normal; color: #555;">-</div>
+                </div>
+            </div>
+
+            <div class="ticket-footer">
+                Yeay, date dengan kesayanganku. Nanti aku jemput kamu pada waktunya ya sayang.<br>
+                <strong style="color: #4a5759; display:block; margin-top:8px; font-size: 0.8rem;">dari Rajul, buat Mec 💕</strong>
+            </div>
+        </div>
+
+        <!-- Dua Opsi Tombol Berjejer -->
+        <div class="dual-btn-container">
+            <button class="btn-dual" style="background: #4a5759;" onclick="downloadTicket()">📩 Download Surat</button>
+            <button class="btn-dual" style="background: #25d366;" onclick="shareToWhatsApp()">🟢 Kirim ke WA</button>
+        </div>
+        
+        <p style="font-size: 0.75rem; color: #999; margin-top: 15px; cursor:pointer; text-decoration: underline;" onclick="location.reload()">Ulang dari awal</p>
+    </div>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        let dataKencan = {
+            tanggal: '',
+            aktivitas: '',
+            aktivitasIcon: '✨',
+            dressCode: '',
+            pesan: ''
+        };
+
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById('page' + pageNumber).classList.remove('hidden');
+        }
+
+        function moveButton() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (160 - (-160)) + (-160);
+            const y = Math.random() * (100 - (-100)) + (-100);
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function saveDate() {
+            const dateInput = document.getElementById('datePicker').value;
+            if(!dateInput) {
+                alert('Pilih tanggalnya dulu dong sayang 😊');
+                return;
+            }
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dataKencan.tanggal = new Date(dateInput).toLocaleDateString('id-ID', options);
+            nextPage(5);
+        }
+
+        function selectActivity(element, name, icon) {
+            document.querySelectorAll('.activity-item').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            dataKencan.aktivitas = name;
+            dataKencan.aktivitasIcon = icon;
+            document.getElementById('customActivity').value = ''; 
+        }
+
+        function saveActivity() {
+            const custom = document.getElementById('customActivity').value;
+            if(custom.trim() !== '') {
+                dataKencan.aktivitas = custom;
+                dataKencan.aktivitasIcon = '✨';
+            }
+            if(!dataKencan.aktivitas) {
+                alert('Pilih atau tulis dulu kegiatannya ya sayang!');
+                return;
+            }
+            nextPage(6);
+        }
+
+        function selectDress(element, val) {
+            document.querySelectorAll('.chip').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            dataKencan.dressCode = val;
+            document.getElementById('customDress').value = ''; 
+        }
+
+        function saveDress() {
+            const custom = document.getElementById('customDress').value;
+            if(custom.trim() !== '') {
+                dataKencan.dressCode = custom;
+            }
+            if(!dataKencan.dressCode) {
+                alert('Pilih dress code-nya dulu yuk!');
+                return;
+            }
+            nextPage(7);
+        }
+
+        function generateTicket() {
+            const note = document.getElementById('noteMessage').value;
+            dataKencan.pesan = note.trim() !== '' ? `"${note}"` : 'Tidak ada pesan khusus.';
+
+            document.getElementById('tixDate').innerText = dataKencan.tanggal;
+            document.getElementById('tixActivity').innerText = dataKencan.aktivitas;
+            document.getElementById('tixActivityIcon').innerText = dataKencan.aktivitasIcon;
+            document.getElementById('tixDress').innerText = dataKencan.dressCode;
+            document.getElementById('tixNote').innerText = dataKencan.pesan;
+
+            nextPage(8);
+        }
+
+        // FUNGSI 1: DOWNLOAD SURAT SEBAGAI GAMBAR
+        function downloadTicket() {
+            const ticket = document.getElementById("ticketArea");
+            html2canvas(ticket, {
+                scale: 2, // Meningkatkan resolusi gambar hasil unduhan agar jernih
+                backgroundColor: "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "Tiket_Kencan_Rajul_Mec.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        // FUNGSI 2: KIRIM DATA KE WHATSAPP RAJUL
+        function shareToWhatsApp() {
+            // SILAKAN MASUKKAN NOMOR WHATSAPP KAMU (RAJUL) DI SINI (Ganti angka di bawah, awali dengan 62)
+            const nomorRajul = "628xxxxxxxxxx"; 
+            
+            const textWA = `Halo Rajul! Aku Mec, aku udah isi tiket kencannya nih:
+
+👤 Untuk: Mec
+📅 Kapan: ${dataKencan.tanggal}
+✨ Acara: ${dataKencan.aktivitas} ${dataKencan.aktivitasIcon}
+👕 Dress Code: ${dataKencan.dressCode}
+💌 Pesanku: ${dataKencan.pesan}
+
+Ditunggu kencan kita ya! ❤️`;
+
+            const url = `https://api.whatsapp.com/send?phone=${nomorRajul}&text=${encodeURIComponent(textWA)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- SISTEM AUTOMATIC BACKGROUND MUSIC PLAYBACK ---
+        const backgroundMusic = new Audio("musik.mp3");
+        backgroundMusic.loop = true;
+
+        const originalNextPage = nextPage;
+        nextPage = function(pageNumber) {
+            originalNextPage(pageNumber);
+            
+            if (pageNumber === 2) {
+                backgroundMusic.play().catch(error => {
+                    console.log("Autoplay diblokir browser. Musik akan dicoba lagi pada interaksi berikutnya.");
+                });
+            }
+        };
+    </script>
+</body>
+</html>
